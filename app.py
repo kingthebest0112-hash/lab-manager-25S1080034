@@ -11,9 +11,31 @@ thiet_bi = [
 ]
 
 
+
 # 1. Ham muon thiet bi
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    pass
+
+    # Duyet tung thiet bi trong danh sach
+    for tb in thiet_bi:
+
+        # Kiem tra ma thiet bi co trung khong
+        if tb["ma"] == ma_tb:
+
+            # Kiem tra thiet bi da co nguoi muon chua
+            if tb["nguoi_muon"] is not None:
+                return False
+
+            # Luu ma sinh vien muon thiet bi
+            tb["nguoi_muon"] = ma_sv
+
+            # Luu so ngay muon
+            tb["so_ngay"] = so_ngay
+
+            # Muon thanh cong
+            return True
+
+    # Khong tim thay ma thiet bi
+    return False
 
 
 # 2. Ham xem dang muon
