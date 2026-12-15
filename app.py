@@ -58,7 +58,32 @@ def xem_dang_muon():
 
 # 3. Ham tra thiet bi
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
+
+    # Duyet tung thiet bi trong danh sach
+    for tb in thiet_bi:
+
+        # Kiem tra ma thiet bi
+        if tb["ma"] == ma_tb:
+
+            # Kiem tra thiet bi co dang duoc muon khong
+            if tb["nguoi_muon"] is None:
+                return False
+
+            # Tinh so ngay tre han (gia su thoi han la 7 ngay)
+            so_ngay_tre = max(0, so_ngay_giu - 7)
+
+            # Tinh tien phat
+            tien_phat = so_ngay_tre * MUC_PHAT
+
+            # Cap nhat trang thai thiet bi
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+
+            # Tra ve tien phat
+            return tien_phat
+
+    # Khong tim thay thiet bi
+    return False
 
 
 if __name__ == "__main__":
