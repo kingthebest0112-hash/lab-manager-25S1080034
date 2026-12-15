@@ -40,8 +40,21 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
 
 # 2. Ham xem dang muon
 def xem_dang_muon():
-    pass
 
+    # Tao danh sach chua cac thiet bi dang duoc muon
+    danh_sach = []
+
+    # Duyet qua tung thiet bi
+    for tb in thiet_bi:
+
+        # Kiem tra thiet bi co nguoi muon hay khong
+        if tb["nguoi_muon"] is not None:
+
+            # Them thiet bi vao danh sach
+            danh_sach.append(tb)
+
+    # Tra ve danh sach thiet bi dang duoc muon
+    return danh_sach
 
 # 3. Ham tra thiet bi
 def tra_thiet_bi(ma_tb, so_ngay_giu):
